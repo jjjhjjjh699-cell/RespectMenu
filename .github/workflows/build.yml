@@ -3,15 +3,17 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: openorbis/toolchain:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile PRX
-        run: make
+      - name: Install OpenOrbis SDK & Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y clang lld wget tar
+          wget -q https://github.com
+          mkdir -p /tmp/oo && tar -xzf v0.5.3.tar.gz -C /tmp/oo
+          export OO_PS4_TOOLCHAIN=/tmp/oo
+          make
       - name: Upload PRX
         uses: actions/upload-artifact@v4
         with:
           name: RespectMenu-1.56
           path: RespectMenu.prx
-          
