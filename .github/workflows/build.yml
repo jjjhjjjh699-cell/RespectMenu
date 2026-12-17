@@ -6,10 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install OpenOrbis SDK & Build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update && sudo apt-get install -y clang lld wget tar
-          wget -q https://github.com
-          mkdir -p /tmp/oo && tar -xzf v0.5.3.tar.gz -C /tmp/oo
+          sudo apt-get update && sudo apt-get install -y clang lld tar
+          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p "*.tar.gz" -O oo.tar.gz
+          mkdir -p /tmp/oo && tar -xzf oo.tar.gz -C /tmp/oo
           export OO_PS4_TOOLCHAIN=/tmp/oo
           make
       - name: Upload PRX
@@ -17,3 +19,4 @@ jobs:
         with:
           name: RespectMenu-1.56
           path: RespectMenu.prx
+
